@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mukesh Pandey | Analytics Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#050507;--bg2:#0c0d12;--fg:#efe9dc;--mut:#9b9aa3;--acc:#f0a93b;--teal:#2fb5b0;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.04);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font:300 17px/1.75 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.disp{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;font-weight:400;line-height:.92}
+.ser{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity 1.2s .2s,visibility 0s 1.4s}
+#intro.go{opacity:0;visibility:hidden}
+#intro small{letter-spacing:.5em;font-size:11px;color:var(--mut);text-transform:uppercase;animation:fi 1.4s both}
+#intro h1{font-size:clamp(44px,10vw,120px);animation:fi 1.6s .5s both}
+#intro .cnt{font-family:'Bebas Neue';font-size:20px;color:var(--acc);letter-spacing:.3em;animation:fi 1s 1s both}
+@keyframes fi{from{opacity:0;letter-spacing:.9em;filter:blur(10px)}to{opacity:1;filter:none}}
+/* letterbox */
+.bar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:50;pointer-events:none}.bar.t{top:0}.bar.b{bottom:0}
+.vig{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.72));}
+.grain{position:fixed;inset:-50%;z-index:41;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");animation:g .9s steps(6) infinite}
+@keyframes g{0%{transform:translate(0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}100%{transform:translate(0)}}
+#prog{position:fixed;top:7vh;left:0;height:2px;width:0;background:var(--acc);z-index:51;box-shadow:0 0 12px var(--acc)}
+.tc{position:fixed;right:4vw;top:calc(7vh + 18px);z-index:52;font-family:'Bebas Neue';letter-spacing:.2em;color:var(--acc);font-size:15px;display:flex;align-items:center;gap:8px}
+.tc:before{content:"";width:8px;height:8px;border-radius:50%;background:#e33;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+nav{position:fixed;top:7vh;left:0;right:0;padding:16px 4vw 34px;background:linear-gradient(var(--bg) 35%,transparent);z-index:51;display:flex;gap:22px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut);align-items:center}
+nav b{font-family:'Bebas Neue';font-size:22px;color:var(--fg);letter-spacing:.12em;margin-right:12px}
+nav a:hover{color:var(--acc)}
+@media(max-width:820px){nav a{display:none}.tc{font-size:12px}}
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4vw;padding:20vh 7vw 14vh;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,rgba(240,169,59,.18),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(47,181,176,.14),transparent 50%),var(--bg)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:24vh}}
+.beam{position:absolute;top:0;left:-20%;width:60%;height:140%;background:linear-gradient(100deg,transparent 30%,rgba(255,240,210,.07) 50%,transparent 70%);transform:rotate(12deg);animation:sw 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sw{from{transform:translateX(-10%) rotate(12deg)}to{transform:translateX(140%) rotate(12deg)}}
+.flare{position:absolute;left:0;right:0;top:46%;height:2px;background:linear-gradient(90deg,transparent,rgba(47,181,176,.9) 50%,transparent);filter:blur(1px);box-shadow:0 0 40px 6px rgba(47,181,176,.45);opacity:.55;transform:scaleX(.4);animation:fl 5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleX(1);opacity:.25}}
+.pre{font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+.hero h1{line-height:1.02;font-size:clamp(64px,11vw,180px);text-shadow:0 0 60px rgba(240,169,59,.25)}
+.hero h1 em{display:block;color:transparent;-webkit-text-stroke:1.5px var(--acc);font-style:normal}
+.hero .lead{font-size:19px;color:var(--mut);max-width:560px;margin:26px 0 12px}
+.hero .lead b{color:var(--fg);font-weight:400}
+.tag{display:inline-block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);padding:8px 16px;border-radius:99px;margin:10px 0 32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:15px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--acc);transition:.35s}
+.btn.p{background:var(--acc);color:#0a0a0a;font-weight:500}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 34px -10px var(--acc)}
+.frame{grid-column:2;grid-row:1/3;position:relative;justify-self:center;width:min(340px,78vw);aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .2s}
+.frame:before{content:"";position:absolute;inset:-14px;border:1px solid var(--acc);opacity:.5}
+.frame:after{content:"REC ● 24 FPS · MUKESH PANDEY";position:absolute;left:0;bottom:-34px;font-family:'Bebas Neue';letter-spacing:.2em;font-size:13px;color:var(--mut)}
+.frame .c{position:absolute;width:22px;height:22px;border:2px solid var(--acc)}
+.c.a{top:-14px;left:-14px;border-right:0;border-bottom:0}.c.b{top:-14px;right:-14px;border-left:0;border-bottom:0}.c.c2{bottom:-14px;left:-14px;border-right:0;border-top:0}.c.d{bottom:-14px;right:-14px;border-left:0;border-top:0}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.12) saturate(.85) sepia(.15);box-shadow:0 30px 90px -20px rgba(240,169,59,.45),0 0 0 1px var(--line)}
+.frame .grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(47,181,176,.2),transparent 45%,rgba(240,169,59,.22));mix-blend-mode:soft-light;pointer-events:none}
+.stats{grid-column:1;grid-row:2;display:flex;gap:40px;margin-top:6px}.hero>div:nth-child(3){grid-column:1;grid-row:1}.hero{align-content:center;row-gap:30px}
+.stats b{display:block;font-family:'Bebas Neue';font-size:46px;color:var(--acc);line-height:1}.stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:860px){.frame,.stats,.hero>div:nth-child(3){grid-column:1;grid-row:auto}.frame{margin-bottom:44px}}
+.scroll{position:absolute;right:4vw;bottom:10vh;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;color:var(--mut);text-transform:uppercase}
+/* sections */
+section{position:relative;padding:18vh 7vw;max-width:1280px;margin:auto}
+.big{position:absolute;top:4vh;right:2vw;font-family:'Bebas Neue';font-size:clamp(120px,24vw,340px);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.045);line-height:1;pointer-events:none;z-index:0}
+section>*{position:relative;z-index:1}
+.scene{font-family:'Bebas Neue';letter-spacing:.35em;color:var(--acc);font-size:15px;display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.scene:after{content:"";height:1px;width:90px;background:var(--acc)}
+h2{line-height:1.05;font-size:clamp(44px,7vw,104px);margin-bottom:34px;max-width:1000px}
+h2 i{color:var(--acc)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:56px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two>p{color:var(--mut);font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--acc);padding:26px 28px;margin-bottom:18px;backdrop-filter:blur(6px)}
+.box h3{font-family:'Bebas Neue';font-weight:400;font-size:28px;letter-spacing:.06em;margin-bottom:6px}.box p{font-size:15px;color:var(--mut)}
+.box small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.sub{color:var(--mut);margin:-14px 0 36px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sk{background:var(--card);border:1px solid var(--line);padding:24px;transition:.35s;position:relative;overflow:hidden}
+.sk:before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--acc);transition:.5s}
+.sk:hover:before{width:100%}.sk:hover{transform:translateY(-5px);border-color:rgba(240,169,59,.5)}
+.sk b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:26px;letter-spacing:.06em}.sk small{color:var(--mut);font-size:13px}
+.sk.l{border-style:dashed}.sk.l em{font-style:normal;float:right;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.tl{border-left:1px solid var(--line);padding-left:38px;position:relative}
+.tl:before{content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 24px 4px var(--acc)}
+.tl small{font-size:12px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+.tl h3{font-family:'Bebas Neue';font-weight:400;font-size:clamp(40px,6vw,76px);margin:6px 0 12px;letter-spacing:.03em}.tl p{color:var(--mut);max-width:680px}
+.case{background:linear-gradient(135deg,rgba(240,169,59,.07),transparent 60%);border:1px solid var(--line);padding:clamp(24px,4vw,56px);margin-bottom:22px;position:relative}
+.case:before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.05);pointer-events:none}
+.case h3{font-family:'Bebas Neue';font-weight:400;font-size:clamp(40px,6vw,80px);margin:8px 0 14px}.case>p{color:var(--mut);max-width:640px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;margin:30px 0}
+.kpi div{border-top:1px solid var(--acc);padding-top:14px}.kpi b{font-family:'Bebas Neue';font-weight:400;font-size:46px;display:block;color:var(--fg)}.kpi span{font-size:11px;color:var(--mut);letter-spacing:.2em;text-transform:uppercase}
+.note{font-size:13px;color:var(--mut);margin-top:22px;font-style:italic}
+.mini,.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.mini .box{opacity:.85;border-left-color:var(--teal)}
+.contact{text-align:center;max-width:none;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 100%,rgba(240,169,59,.18),transparent 60%)}
+.contact .scene{justify-content:center}.contact h2{margin-inline:auto;font-size:clamp(60px,12vw,180px)}
+.contact p{color:var(--mut);max-width:520px;margin:0 auto 36px}
+.links{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:34px;color:var(--mut)}.links a:hover{color:var(--acc)}
+.credits{text-align:center;padding:10vh 5vw calc(18vh);font-family:'Bebas Neue';letter-spacing:.3em;color:var(--mut);font-size:15px;line-height:2.2}
+.credits b{color:var(--fg);font-weight:400;font-size:26px;display:block}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:var(--bg2);position:relative;z-index:2}.marq div{display:flex;gap:60px;white-space:nowrap;width:max-content;animation:mq 30s linear infinite;font-family:'Bebas Neue';font-size:38px;letter-spacing:.2em;color:transparent;-webkit-text-stroke:1px rgba(240,169,59,.65)}@keyframes mq{to{transform:translateX(-50%)}}
+.r{opacity:0;transform:translateY(50px) scale(.98);filter:blur(8px);transition:1.2s cubic-bezier(.2,.7,.2,1)}.r.in{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.grain,.beam,.flare,.tc:before{animation:none}.r{opacity:1;transform:none;filter:none;transition:none}#intro{display:none}}
+</style>
+</head>
+<body>
+<div id="intro"><small>An Analytics Portfolio</small><h1 class="disp">MUKESH PANDEY</h1><div class="cnt">3 · 2 · 1</div></div>
+<div class="bar t"></div><div class="bar b"></div><div class="vig"></div><canvas id="dust" style="position:fixed;inset:0;z-index:39;pointer-events:none"></canvas><div class="grain"></div><div id="prog"></div>
+<div class="tc" id="tc">00:00:00</div>
+<nav><b>MUKESH.</b><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+
+<header class="hero" id="home">
+<div class="beam"></div><div class="flare"></div>
+<div>
+<div class="pre r">A Business Analytics Story</div>
+<h1 class="disp r">Hi, I’m<br>Mukesh<em>Pandey.</em></h1>
+<p class="lead r">MBA Business Analytics student and aspiring <b>Business Analyst / Data Analyst</b>, turning business data into clear insights that support better decisions.</p>
+<span class="tag r">Open to paid remote internships</span>
+<div class="btns r"><a class="btn p" href="#projects">Explore my work</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<div class="frame r" id="frame"><i class="c a"></i><i class="c b"></i><i class="c c2"></i><i class="c d"></i><img src="data:image/jpeg;base64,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" alt="Mukesh Pandey professional portrait"><div class="grade"></div></div>
+<div class="stats r"><div><b data-n="9">0</b><span>Months customer support</span></div><div><b>MBA</b><span>Business Analytics</span></div></div>
+
+</header>
+<div class="marq"><div><span>BUSINESS ANALYTICS ✦</span><span>DATA ANALYSIS ✦</span><span>EXCEL ✦</span><span>INSIGHTS ✦</span><span>DECISIONS ✦</span><span>BUSINESS ANALYTICS ✦</span><span>DATA ANALYSIS ✦</span><span>EXCEL ✦</span><span>INSIGHTS ✦</span><span>DECISIONS ✦</span></div></div>
+
+<section id="about"><div class="big">01</div><div class="scene r">Scene 01 · About</div>
+<h2 class="disp r">Curious about data.<br><i>Focused on business.</i></h2>
+<div class="two">
+<p class="r">I’m a B.Com graduate pursuing an MBA in Business Analytics at CGC University, Mohali. Nine months of customer support at Ayuda Solutions Pvt. Ltd. built my communication, problem-solving and customer-handling skills. Now I’m developing practical analytics skills and looking to apply them to real business problems.</p>
+<div class="r"><div class="box"><h3>What I’m looking for</h3><p>A paid, work-from-home internship in Business Analysis or Data Analysis where I can learn from real problems and contribute consistently.</p></div>
+<div class="box"><h3>My approach</h3><p>Curiosity, attention to detail, clear communication, and a willingness to learn, test and improve through feedback.</p></div></div>
+</div></section>
+
+<section id="skills"><div class="big">02</div><div class="scene r">Scene 02 · Skills</div>
+<h2 class="disp r">Tools &amp; <i>strengths</i></h2>
+<p class="sub r">Current strengths are shown separately from tools still on my learning roadmap.</p>
+<div class="skills r">
+<div class="sk"><b>Microsoft Excel</b><small>Coursework and practice</small></div>
+<div class="sk"><b>Business Analytics</b><small>MBA coursework</small></div>
+<div class="sk"><b>Data Analysis</b><small>Developing practical skills</small></div>
+<div class="sk"><b>Problem Solving</b><small>Professional experience</small></div>
+<div class="sk"><b>Communication</b><small>Customer support experience</small></div>
+<div class="sk"><b>Customer Handling</b><small>9 months’ experience</small></div>
+<div class="sk l"><em>Roadmap</em><b>Power BI</b><small>Learning</small></div>
+<div class="sk l"><em>Roadmap</em><b>SQL</b><small>Learning</small></div>
+</div></section>
+
+<section id="experience"><div class="big">03</div><div class="scene r">Scene 03 · Experience</div>
+<h2 class="disp r">Professional <i>experience</i></h2>
+<div class="tl r"><small>9 months · Ayuda Solutions Pvt. Ltd.</small><h3>Customer Support Executive</h3>
+<p>Supported customers for the mPokket fintech product, handled customer queries and assisted with loan-related application processes. Developed communication, problem-solving and customer-handling skills in a target-oriented environment.</p></div></section>
+
+<section id="projects"><div class="big">04</div><div class="scene r">Scene 04 · Projects</div>
+<h2 class="disp r">Practical work &amp; <i>learning</i></h2>
+<p class="sub r">The case study below uses generated practice data. It is not real company data or client work.</p>
+<div class="case r"><small style="letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-size:12px">Practice case study · Synthetic sample data</small>
+<h3>Retail Sales Performance Analysis</h3>
+<p>Beginner-friendly analysis of monthly sales, categories and regions using 144 generated records.</p>
+<div class="kpi"><div><b>₹12,944,746</b><span>Sample revenue total</span></div><div><b>5,903</b><span>Sample orders</span></div><div><b>₹2,193</b><span>Average order value</span></div></div>
+<div class="two" style="gap:30px"><div class="box"><h3>Initial observations</h3><p>Highest sample revenue month: 2026-04. Top category: Technology. Top region: East.</p></div>
+<div class="box"><h3>Next analysis steps</h3><p>Investigate profit, discounts, seasonality and year-on-year trends. Validate with real business data before making recommendations.</p></div></div>
+<div class="btns" style="margin-top:20px"><a class="btn p" href="https://mukeshpandey24.github.io/mukesh-portfolio/projects/retail_sales_practice_dataset.csv">Download practice dataset (CSV)</a></div>
+<p class="note">All metrics and findings are from synthetic practice data and are not real company results.</p></div>
+<div class="mini r"><div class="box"><small>Planned · Not completed</small><h3>Customer Segmentation</h3><p>Explore customer groups and purchasing patterns using a suitable practice dataset.</p></div>
+<div class="box"><small>Planned · Not completed</small><h3>Power BI Business Dashboard</h3><p>Build an interactive dashboard after completing hands-on Power BI practice.</p></div></div></section>
+
+<section id="education"><div class="big">05</div><div class="scene r">Scene 05 · Education</div>
+<h2 class="disp r"><i>Education</i></h2>
+<div class="edu r"><div class="box"><small>Pursuing</small><h3>MBA – Business Analytics</h3><p>CGC University, Mohali</p></div>
+<div class="box"><small>2024</small><h3>Bachelor of Commerce (B.Com)</h3><p>Bokaro Steel City College</p></div></div></section>
+
+<section class="contact" id="contact"><div class="scene r">Final Scene · Contact</div>
+<h2 class="disp r">Let’s <i>connect.</i></h2>
+<p class="r">Interested in a paid remote Business Analyst or Data Analyst internship? I’d be glad to connect.</p>
+<div class="btns r" style="justify-content:center"><a class="btn p" href="mailto:mkr88539@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/mukesh-pandey-0085781b8">Connect on LinkedIn</a></div>
+<div class="links r"><a href="mailto:mkr88539@gmail.com">✉ mkr88539@gmail.com</a><a href="tel:+919693389169">☎ +91 96933 89169</a></div></section>
+
+<div class="credits r"><b>Starring · Mukesh Pandey</b>Written, analysed &amp; directed by Mukesh<br>Filmed in Mohali, India · © 2026<br>— The End —</div>
+
+<script>
+setTimeout(()=>document.getElementById('intro').classList.add('go'),2600);
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.r').forEach((el,i)=>{el.style.transitionDelay=(i%4)*110+'ms';io.observe(el)});
+const p=document.getElementById('prog'),tc=document.getElementById('tc'),bigs=document.querySelectorAll('.big');
+addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight,f=m>0?scrollY/m:0;
+p.style.width=(f*100)+'%';const t=Math.floor(f*5400),z=n=>String(n).padStart(2,'0');
+tc.textContent=z(Math.floor(t/3600))+':'+z(Math.floor(t%3600/60))+':'+z(t%60);
+bigs.forEach(b=>{const r=b.parentElement.getBoundingClientRect();b.style.transform='translateY('+(r.top*-.12)+'px)'})},{passive:true});
+const cv=document.getElementById('dust'),cx=cv.getContext('2d');let W,H;const P=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);for(let i=0;i<70;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,s:Math.random()*.4+.1,a:Math.random()*.5+.1});(function d(){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.s;p.x+=Math.sin(p.y/60)*.3;if(p.y<0){p.y=H;p.x=Math.random()*W}cx.fillStyle='rgba(240,169,59,'+p.a+')';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});requestAnimationFrame(d)})();
+const fr=document.getElementById('frame');
+document.querySelector('.hero').addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);fr.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)'});
+document.querySelectorAll('[data-n]').forEach(el=>{const t=+el.dataset.n;let n=0;setTimeout(()=>{const s=setInterval(()=>{el.textContent=++n;if(n>=t)clearInterval(s)},110)},3000)});
+</script>
+</body>
+</html>
